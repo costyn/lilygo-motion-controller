@@ -2,6 +2,12 @@ Release ${nextRelease.version} for LilyGo Motion Controller
 
 ### Features
 
+* add home screen icon ([#4](https://github.com/costyn/lilygo-motion-controller/issues/4)) ([a5b405a](https://github.com/costyn/lilygo-motion-controller/commit/a5b405a35e4d70ff94a7703c95aadf45ffd71035)), closes [#2](https://github.com/costyn/lilygo-motion-controller/issues/2) [#3](https://github.com/costyn/lilygo-motion-controller/issues/3)
+
+Release ${nextRelease.version} for LilyGo Motion Controller
+
+### Features
+
 * cycle between min and max a set number of times ([317394d](https://github.com/costyn/lilygo-motion-controller/commit/317394df8106475d1d3f7f7b733cf0f4cf76277a))
 * movement patterns and configurable presets ([5bd7cbd](https://github.com/costyn/lilygo-motion-controller/commit/5bd7cbd6a37eebaa6279f086b13e7bf5e3a8b9a5))
 
