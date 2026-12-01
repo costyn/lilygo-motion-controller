@@ -22,16 +22,16 @@ LilyGo Motion Controller - Modular wireless stepper motor controller for LilyGo 
 
 ### ✅ CI/CD Pipeline (October 2025)
 12. **GitHub Actions Workflow** - Automated build and release pipeline in `.github/workflows/build.yml`
-   - Triggers only on version tags (e.g., `v1.0.0`)
+   - Runs on every push to `main` (and on `v*` tags, which only build). Pull requests run only `Test Suite`, which does not build firmware or SPIFFS
    - Builds firmware for `pico32` environment
    - Builds SPIFFS filesystem image
-   - Creates GitHub Release with versioned artifacts:
+   - semantic-release (`.releaserc.json`) publishes a GitHub Release from `main` when a commit title starts with `feat:` (minor), `fix:`/`perf:`/`refactor:`/`revert:` (patch). Other titles, including GitHub's default merge titles, release nothing. Artifacts:
      - `lilygo-motion-controller-v1.0.0.bin` (firmware)
      - `spiffs-v1.0.0.bin` (web interface)
      - `checksums.txt` (SHA256 hashes)
    - PlatformIO package caching for fast subsequent builds (~1-3 minutes)
    - Free tier: Unlimited minutes for public repositories
-   - **Usage**: `git tag -a v1.0.0 -m "Release" && git push origin v1.0.0`
+   - **Usage**: merge to `main` with a conventional commit title (squash-merge and set the title). Pushing a tag by hand does not publish a release
 
 ### ✅ WebApp Features (October 2025)
 13. **Continuous Jog Controls** - Press-and-hold buttons for smooth continuous movement
@@ -102,6 +102,7 @@ LilyGo Motion Controller - Modular wireless stepper motor controller for LilyGo 
 28. **Open loop** - The Encoder Fitted setting turns off all encoder reading, for motors with no rear magnet. Motor Current is a setting, default 400 mA so an unknown motor is never overdriven. Before calibration, jogging runs at Slow Speed so limits can be set on any rig
 29. **Limits** - Speed 100-50,000, acceleration 100-200,000 steps/sec². Open tech debt is tracked in TODO.md
 30. **Patterns** - `PatternRunner` runs lists of segments from InputTask, so they carry on with no browser. Each segment moves to a % of travel by duration or % of Max Speed, with a trapezoid ramp worked out per move (`PatternPlan.h`, native-tested), then holds at least 500ms so the encoder can check the move. Presets and patterns are one JSON program in NVRAM. Min-max cycling is a pattern too. Any other move or stop ends a pattern, but a switch at the end a move is heading for doesn't, because calibrated limits sit on the switches
+31. **SPIFFS is full** - `min_spiffs.csv` gives SPIFFS only 128 KB and the web app uses nearly all of it. Whether a near-full image builds depends on the order files are written, so a build that passes on one machine can fail in CI. The home screen icon is served from firmware flash (`src/modules/WebServer/IconPng.h`, route `/icon.png`) for this reason. Before adding anything to `data/`, either serve it from flash or move to a partition table with a bigger SPIFFS (needs one USB flash per board, OTA cannot change partitions)
 
 ## Key Technical Details
 
