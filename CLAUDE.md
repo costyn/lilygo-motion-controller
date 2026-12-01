@@ -1,5 +1,7 @@
 # Claude Code Session Notes
 
+**Read `AGENTS.md` first.** It covers PR title rules (they drive releases), the builds to run before opening a PR, and the SPIFFS space limit.
+
 ## Project Overview
 LilyGo Motion Controller - Modular wireless stepper motor controller for LilyGo T-Motor hardware with TMC2209 driver and MT6816 encoder.
 
